@@ -1,0 +1,29 @@
+{
+  "name": "javascript-interview-guide",
+  "version": "1.0.0",
+  "description": "JavaScript interview questions with concise answers and runnable, tested examples: coercion, closures, this, prototypes, the event loop, promises, modules, DOM events, performance and security.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/check.mjs"
+  },
+  "keywords": [
+    "javascript",
+    "interview",
+    "interview-questions",
+    "event-loop",
+    "closures",
+    "promises",
+    "es2024",
+    "frontend"
+  ],
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "license": "(CC-BY-4.0 AND MIT)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asimcreative/javascript-interview-guide.git"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
