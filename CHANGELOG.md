@@ -1,0 +1,14 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
+
+## [1.0.0] - 2026-12-16
+
+### Added
+
+- 16 chapters with 108 questions and answers, from junior to senior level: types and coercion, scope and hoisting, closures, `this`, prototypes and classes, the event loop, promises and `async`/`await`, error handling, modules, iterators and generators, `Map`/`Set`/`WeakMap`, immutability, DOM and events, performance, security, and modern features from ES2022 to ES2025.
+- Answers in collapsible `<details>` blocks for self-testing.
+- 94 runnable examples whose output is verified against Node.js 22.
+- `scripts/check.mjs` (`npm test`): validates relative links and heading anchors, `<details>` balance, question numbering and unique titles, and runs every `js run` example to compare its real output with the documented output.
+- Text licensed under CC BY 4.0; code examples and scripts under MIT.
