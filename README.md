@@ -1,10 +1,20 @@
-# JavaScript Interview Guide
+# JavaScript Interview Guide: 108 questions with answers and runnable examples
+
+JavaScript Interview Guide is a free, open-source set of **108 JavaScript interview questions** for junior to senior developers, with **clear, accurate answers and runnable examples**. Every answer is hidden in a collapsible block so you can test yourself first, and every example marked as runnable is **executed by the test suite**, so the output shown in the comments is the output you will actually get. Written by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
+
+**Start reading:** [Chapter 1: Types and Coercion](chapters/01-types-and-coercion.md) · **Run the checks:** `git clone https://github.com/asimcreative/javascript-interview-guide.git && cd javascript-interview-guide && npm test`
 
 [![CI](https://github.com/asimcreative/javascript-interview-guide/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/javascript-interview-guide/actions/workflows/ci.yml)
 
-Over 100 JavaScript interview questions with **clear, accurate answers and runnable examples**, from junior to senior level. Every answer is hidden in a collapsible block so you can test yourself first, and every example marked as runnable is **executed by the test suite**, so the output shown in the comments is the output you will actually get.
-
 Answers target **modern JavaScript (ES2022 to ES2025)** in current browsers and **Node.js 22+**: `let`/`const`, classes with private fields, `async`/`await`, ES modules, iterator helpers, the new `Set` methods and `Object.groupBy`.
+
+## Features
+
+- **108 questions in 16 chapters**, from types and coercion to the event loop, promises, modules, performance and security.
+- **Tagged by level**: every question is marked `Junior`, `Mid` or `Senior`.
+- **Answers hidden until you open them**, so you can practise first.
+- **Runnable, tested examples**: blocks marked `js run` are executed with Node by `npm test` and their output is compared with the comments.
+- **Modern JavaScript only**: ES2022 to ES2025 and Node.js 22+.
 
 ## Contents
 
@@ -36,6 +46,28 @@ Each question is tagged with a level: `Junior`, `Mid` or `Senior`.
 - **Learning:** copy any runnable example into a file and run it with `node example.cjs`, then change it and see what happens. The examples are small and self-contained on purpose.
 
 The answers are deliberately concise. [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript) and the [ECMAScript specification](https://tc39.es/ecma262/) are the source of truth.
+
+## FAQ
+
+### What is a closure in JavaScript?
+
+A closure is a function together with the variables of the scope it was created in. Because JavaScript uses lexical scope, an inner function keeps access to the outer function's variables even after the outer function has returned. See [Closures](chapters/03-closures.md).
+
+### What is the difference between `==` and `===`?
+
+`===` (strict equality) compares without type conversion, so different types are never equal. `==` (loose equality) first coerces the operands to a common type, which produces surprising results such as `0 == ''` being `true`. See [Types and Coercion](chapters/01-types-and-coercion.md).
+
+### What is the difference between microtasks and macrotasks?
+
+When the call stack is empty, the event loop runs all queued microtasks (such as promise callbacks) before it takes the next macrotask (such as a `setTimeout` callback). The [Event Loop](chapters/06-event-loop.md) chapter shows the exact order with examples that are executed by the test suite.
+
+### Which JavaScript versions do the answers cover?
+
+Modern JavaScript from ES2022 to ES2025 in current browsers and Node.js 22 or newer. Runnable examples are checked with Node.js 22+.
+
+### Is the guide free to use?
+
+Yes. The text is licensed under CC BY 4.0, so you can share and adapt it with credit, and the code examples and scripts are MIT licensed, so you can use the snippets in your own projects.
 
 ## Runnable examples and checks
 
@@ -91,7 +123,7 @@ Corrections and new questions are welcome.
   ````
 
 - Make examples runnable whenever they do not need a browser, keep them self-contained (no imports from other files, no network), and make the output deterministic (no timing-dependent results or random values).
-- Update the question count in the table above and run `npm test` before opening a pull request.
+- Update the question count in the table above and the total in the title and intro, then run `npm test` before opening a pull request.
 
 ## License
 
