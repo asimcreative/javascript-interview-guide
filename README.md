@@ -1,5 +1,7 @@
 # JavaScript Interview Guide
 
+[![CI](https://github.com/asimcreative/javascript-interview-guide/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/javascript-interview-guide/actions/workflows/ci.yml)
+
 Over 100 JavaScript interview questions with **clear, accurate answers and runnable examples**, from junior to senior level. Every answer is hidden in a collapsible block so you can test yourself first, and every example marked as runnable is **executed by the test suite**, so the output shown in the comments is the output you will actually get.
 
 Answers target **modern JavaScript (ES2022 to ES2025)** in current browsers and **Node.js 22+**: `let`/`const`, classes with private fields, `async`/`await`, ES modules, iterator helpers, the new `Set` methods and `Object.groupBy`.
