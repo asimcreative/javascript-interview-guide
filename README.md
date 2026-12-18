@@ -75,12 +75,13 @@ Yes. The text is licensed under CC BY 4.0, so you can share and adapt it with cr
 npm test
 ```
 
-`scripts/check.mjs` (Node 22+, no dependencies) does four things:
+`scripts/check.mjs` (Node 22+, no dependencies) does five things:
 
 1. Verifies that every relative Markdown link resolves, including `#anchors` to headings.
 2. Verifies that every `<details>` has a matching `</details>` and a `<summary>`, and that each question has exactly one answer.
-3. Verifies that question numbering has no gaps and that no question title appears twice.
-4. Extracts every code block marked `js run`, executes it with Node, and compares the real output with the expected output written in the block's comments.
+3. Verifies that question numbering has no gaps, that no question title appears twice and that every question has a `Junior`, `Mid` or `Senior` tag.
+4. Verifies that the question counts in this README (the Contents table and the totals) match the chapters.
+5. Extracts every code block marked `js run`, executes it with Node, and compares the real output with the expected output written in the block's comments.
 
 The expected output is written in one of two ways:
 
@@ -105,7 +106,7 @@ Use `// →` when each line prints in source order, and an `// Output:` block wh
 Corrections and new questions are welcome.
 
 - **Found a mistake or an outdated answer?** Open an issue or a pull request with a link to MDN, the specification or another reliable source.
-- **Adding a question:** add it to the right chapter, continue the numbering, tag the level, and follow the existing format:
+- **Adding a question:** add it to the right chapter, continue the numbering, tag the level, update the counts in this README, and follow the existing format:
 
   ````markdown
   ### 9. Your question here? `Mid`
