@@ -7,8 +7,11 @@
 // 2. Every <details> has a matching </details>, they are not nested, and each
 //    one contains a <summary>.
 // 3. In chapters, every numbered question (### 1. ...) has exactly one answer,
-//    numbering starts at 1 without gaps, and no question title is used twice
-//    anywhere in the repository.
+//    numbering starts at 1 without gaps, no question title is used twice
+//    anywhere in the repository, and every question ends with a level tag
+//    (`Junior`, `Mid` or `Senior`).
+// 5. The README's Contents table links every chapter with its real number of
+//    questions, and each "N questions" in the README matches the total.
 // 4. Every ```js run code block is executed with Node and its output is
 //    compared with the expected output written in the block's comments:
 //
@@ -260,6 +263,7 @@ for (const file of files) {
         .replace(/\s+/g, ' ')
         .trim();
       const where = `${rel}:${q.line}`;
+      if (!/\s`(Junior|Mid|Senior)`$/.test(q.text)) problems.push(`${where}: question has no \`Junior\`, \`Mid\` or \`Senior\` level tag`);
       if (questionTitles.has(title)) problems.push(`${where}: duplicate question title (also at ${questionTitles.get(title)})`);
       else questionTitles.set(title, where);
     });
@@ -310,9 +314,25 @@ try {
   await rm(workDir, { recursive: true, force: true });
 }
 
+const total = questionCounts.reduce((sum, [, count]) => sum + count, 0);
+
+// 5. README counts
+const readme = sources.get(join(root, 'README.md')) ?? '';
+const tableCounts = new Map();
+for (const match of readme.matchAll(/^\|[^|\n]*\|\s*\[[^\]]*\]\((chapters\/[^)#]+\.md)\)\s*\|\s*(\d+)\s*\|/gm)) {
+  tableCounts.set(match[1], Number(match[2]));
+}
+for (const [rel, count] of questionCounts) {
+  if (!rel.startsWith('chapters/')) continue;
+  if (!tableCounts.has(rel)) problems.push(`README.md: the Contents table has no row for ${rel}`);
+  else if (tableCounts.get(rel) !== count) problems.push(`README.md: the Contents table says ${rel} has ${tableCounts.get(rel)} questions, it has ${count}`);
+}
+for (const match of readme.matchAll(/\b(\d+)(?:\*\*)?\s+(?:JavaScript interview\s+)?questions\b/gi)) {
+  if (Number(match[1]) !== total) problems.push(`README.md: says "${match[0]}", the chapters have ${total} questions`);
+}
+
 console.log('Questions per chapter:');
 for (const [rel, count] of questionCounts) console.log(`  ${String(count).padStart(3)}  ${rel}`);
-const total = questionCounts.reduce((sum, [, count]) => sum + count, 0);
 console.log(`  ${String(total).padStart(3)}  total\n`);
 
 console.log(`Checked ${files.length} Markdown files, ${linkCount} relative links, ${detailsCount} <details> blocks, ${questionTitles.size} unique question titles.`);
