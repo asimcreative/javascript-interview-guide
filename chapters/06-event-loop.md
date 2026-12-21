@@ -257,7 +257,7 @@ processInChunks(items, (n) => (sum += n)).then(() => console.log('sum:', sum));
 // sum: 12502500
 ```
 
-In browsers, `scheduler.yield()` is a purpose-built way to yield that keeps your continuation at the front of the queue; it is available in Chromium-based browsers, so feature-detect it and fall back to `setTimeout`. Yielding with a resolved promise does **not** help, because microtasks run before rendering.
+In browsers, `scheduler.yield()` is a purpose-built way to yield that keeps your continuation at the front of the queue; it is available in Chromium-based browsers (129+) and Firefox (142+) but not in Safari, so feature-detect it and fall back to `setTimeout`. Yielding with a resolved promise does **not** help, because microtasks run before rendering.
 
 </details>
 

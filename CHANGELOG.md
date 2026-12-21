@@ -8,6 +8,11 @@ All notable changes to this project are documented in this file. The format foll
 
 - `npm test` now checks that every question has a `Junior`, `Mid` or `Senior` tag, and that the README's Contents table and "108 questions" totals match the real number of questions per chapter, so adding a question cannot leave the README out of date.
 
+### Fixed
+
+- Symbols: `Symbol.for()` was described as shared within one realm. The registry is shared by all realms, which a runnable example now shows.
+- Event loop: `scheduler.yield()` is no longer described as Chromium-only. Firefox supports it since version 142; Safari does not.
+
 ## [1.0.0] - 2026-12-16
 
 ### Added
