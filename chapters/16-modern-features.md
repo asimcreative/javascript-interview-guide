@@ -1,6 +1,6 @@
 # 16. Modern JavaScript Features
 
-What each recent edition of ECMAScript added (ES2022 to ES2025), plus tagged templates, symbols, and `Proxy`/`Reflect`. Runnable examples use only features available in Node 22; features newer than that are shown as plain code.
+What each recent edition of ECMAScript added (ES2022 to ES2025, with an overview of ES2026), plus tagged templates, symbols, and `Proxy`/`Reflect`. Runnable examples use only features available in Node 22; features newer than that are shown as plain code.
 
 [Back to contents](../README.md#contents)
 
@@ -124,6 +124,49 @@ const dateRe = /(?<year>\d{4})-\d{2}|\d{2}\/(?<year>\d{4})/; // same group name 
 New features usually land in browsers and Node before or around the time the specification is published, but support varies. Check compatibility tables (MDN, caniuse) for the runtimes you target, and remember that transpilers can convert syntax but cannot always polyfill built-ins.
 
 </details>
+
+### ES2026 at a glance
+
+The 2026 edition was published in June 2026, so interviewers may ask what is new in it:
+
+- **`Array.fromAsync(source, mapFn)`**: builds an array from an async iterable, or from an iterable of promises, awaiting the items one after another.
+- **`JSON.parse` source text access**: the reviver gets a third argument whose `source` is the original text of a primitive value, so long numbers no longer lose digits. `JSON.rawJSON(text)` does the same for `JSON.stringify`.
+- **`Map.prototype.getOrInsert(key, value)`** and `getOrInsertComputed(key, fn)`, also on `WeakMap`: read an entry, or insert a default first.
+- **`Error.isError(value)`**: a reliable check that also works for errors from another realm, where `instanceof Error` is `false`.
+- **`Iterator.concat(...iterables)`**: chains iterables lazily.
+- **`Uint8Array` to and from Base64 and hex**: `bytes.toBase64()`, `bytes.toHex()`, `Uint8Array.fromBase64(text)`, `Uint8Array.fromHex(text)`.
+- **`Math.sumPrecise(iterable)`**: adds numbers without losing precision in the intermediate steps.
+
+```js run
+// Available in Node 22: Array.fromAsync and JSON.parse source text access
+const json = '{"id": 12345678901234567890, "qty": 2}';
+const keepBigInts = (key, value, { source }) =>
+  typeof value === 'number' && !Number.isSafeInteger(value) ? BigInt(source) : value;
+
+console.log(JSON.parse(json).id);              // → 12345678901234567000
+console.log(JSON.parse(json, keepBigInts));    // → { id: 12345678901234567890n, qty: 2 }
+console.log(JSON.stringify({ id: JSON.rawJSON('12345678901234567890') })); // → {"id":12345678901234567890}
+
+async function* pages() {
+  yield ['a', 'b'];
+  yield ['c'];
+}
+Array.fromAsync(pages(), (page) => page.length).then((sizes) => console.log(sizes)); // → [ 2, 1 ]
+```
+
+```js
+// Newer than Node 22: check support in your target runtimes before using
+const counts = new Map();
+for (const word of ['a', 'b', 'a']) counts.set(word, counts.getOrInsert(word, 0) + 1); // a: 2, b: 1
+
+Iterator.concat([1, 2], new Set([3])).toArray(); // [1, 2, 3]
+new Uint8Array([72, 105]).toBase64();            // 'SGk='
+
+[1e20, 0.1, -1e20].reduce((a, b) => a + b, 0);   // 0
+Math.sumPrecise([1e20, 0.1, -1e20]);             // 0.1
+```
+
+`Math.sumPrecise([0.1, 0.2])` is still `0.30000000000000004`: the inputs themselves are already rounded (see [Types and Coercion](01-types-and-coercion.md#7-why-is-01--02--03-and-how-do-you-handle-money-and-large-integers-mid)). `Temporal` and explicit resource management (`using`) are finished too, but belong to the next edition, ES2027.
 
 ### 5. What are tagged template literals? `Mid`
 

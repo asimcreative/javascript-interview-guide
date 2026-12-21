@@ -7,6 +7,7 @@ All notable changes to this project are documented in this file. The format foll
 ### Added
 
 - `npm test` now checks that every question has a `Junior`, `Mid` or `Senior` tag, and that the README's Contents table and "108 questions" totals match the real number of questions per chapter, so adding a question cannot leave the README out of date.
+- Chapter 16: "ES2026 at a glance", with a runnable example of `Array.fromAsync()` and of `JSON.parse` keeping every digit of a long ID.
 
 ### Fixed
 
