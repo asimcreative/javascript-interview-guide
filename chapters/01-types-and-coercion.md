@@ -195,7 +195,7 @@ Practical rules:
 
 - **Money:** store and calculate in the smallest unit as integers (cents, paisa), and format only for display, for example with `Intl.NumberFormat`. For complex decimal arithmetic use a decimal library.
 - **Comparisons of computed floats:** compare with a tolerance instead of `===`. `Number.EPSILON` only works as a tolerance for values around 1; scale it for larger numbers.
-- **Integers beyond 2^53 - 1** (database IDs, nanosecond timestamps): use `BigInt`, or keep them as strings. `JSON.parse` silently loses precision on such numbers.
+- **Integers beyond 2^53 - 1** (database IDs, nanosecond timestamps): use `BigInt`, or keep them as strings. `JSON.parse` silently loses precision on such numbers unless a reviver reads the original text (see [ES2026 at a glance](16-modern-features.md#es2026-at-a-glance)).
 - `BigInt` and `number` cannot be mixed in arithmetic (`1n + 1` throws a `TypeError`); convert explicitly.
 
 </details>

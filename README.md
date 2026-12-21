@@ -35,7 +35,7 @@ Answers target **modern JavaScript (ES2022 to ES2025)** in current browsers and 
 | 13 | [DOM and Events](chapters/13-dom-and-events.md) | 8 | Capturing and bubbling, event delegation, `target` vs `currentTarget`, stopping events, listener options, layout thrashing, `innerHTML` vs `textContent`, `defer` vs `async` |
 | 14 | [Performance](chapters/14-performance.md) | 7 | Debounce vs throttle with implementations, memoization and LRU caches, measuring and Core Web Vitals, code splitting, Web Workers |
 | 15 | [Security](chapters/15-security.md) | 7 | XSS types and prevention, Content Security Policy, Trusted Types, prototype pollution, token storage and CSRF, what CORS does not do |
-| 16 | [Modern JavaScript Features](chapters/16-modern-features.md) | 7 | ES2022, ES2023, ES2024 and ES2025 features, tagged templates, symbols, `Proxy` and `Reflect` |
+| 16 | [Modern JavaScript Features](chapters/16-modern-features.md) | 7 | ES2022, ES2023, ES2024 and ES2025 features, ES2026 at a glance, tagged templates, symbols, `Proxy` and `Reflect` |
 
 Each question is tagged with a level: `Junior`, `Mid` or `Senior`.
 
@@ -63,7 +63,7 @@ When the call stack is empty, the event loop runs all queued microtasks (such as
 
 ### Which JavaScript versions do the answers cover?
 
-Modern JavaScript from ES2022 to ES2025 in current browsers and Node.js 22 or newer. Runnable examples are checked with Node.js 22+.
+Modern JavaScript from ES2022 to ES2025 in current browsers and Node.js 22 or newer, with a [short overview of ES2026](chapters/16-modern-features.md#es2026-at-a-glance). Runnable examples are checked with Node.js 22+.
 
 ### Is the guide free to use?
 
