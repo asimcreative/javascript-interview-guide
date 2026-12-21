@@ -166,7 +166,7 @@ The `strings` array is frozen and is the **same object** every time the same tem
 A `Symbol` is a unique, immutable primitive. Every `Symbol('description')` call creates a new value, even with the same description. Typical uses:
 
 - **Collision-free property keys**: libraries can attach data to objects without clashing with other properties. Symbol keys are skipped by `for...in`, `Object.keys` and `JSON.stringify` (but they are not private: `Object.getOwnPropertySymbols` finds them).
-- **Global symbols**: `Symbol.for('app.id')` returns the same symbol everywhere in the realm, including across modules.
+- **Global symbols**: `Symbol.for('app.id')` returns the same symbol everywhere, not only across modules but also across realms (iframes, or Node's `vm` contexts), because all realms share one symbol registry. Well-known symbols such as `Symbol.iterator` are shared between realms too.
 - **Well-known symbols** let your objects hook into language behaviour: `Symbol.iterator` (iteration), `Symbol.asyncIterator`, `Symbol.toPrimitive` (conversion), `Symbol.toStringTag` (`Object.prototype.toString` output) and `Symbol.hasInstance` (`instanceof`).
 
 ```js run
@@ -178,6 +178,11 @@ console.log(JSON.stringify(user));    // → {"name":"Ali"}
 console.log(user[id]);                // → 42
 console.log(Symbol('id') === Symbol('id'));         // → false
 console.log(Symbol.for('app') === Symbol.for('app')); // → true
+
+// Another realm has its own Array and Object, but the same symbol registry
+const other = require('node:vm').runInNewContext('({ sym: Symbol.for("app"), Array })');
+console.log(other.Array === Array);                  // → false
+console.log(other.sym === Symbol.for('app'));        // → true
 
 class Temperature {
   constructor(celsius) {
